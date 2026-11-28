@@ -54,8 +54,13 @@ class Host:
             if self.profits >= ask_price:
                 spread = self.profits - ask_price
 
-                # The buyer offers all its profits
-                bid_price = self.profits
+                if self.city.bid_rule == "v0":
+                    # Original rule (v0): the buyer offers all its profits
+                    bid_price = self.profits
+                else:
+                    # Proposed rule (v1): the buyer offers the asking price
+                    # plus 10% of what it has left after paying it
+                    bid_price = ask_price + 0.1 * spread
 
                 bids.append({'place_id': place_id,
                              'seller_id': place.host_id,
