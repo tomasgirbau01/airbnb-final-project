@@ -4,8 +4,11 @@ Run it from the repository root (the folder with this file):
 
     python main.py
 
-It simulates 15 years (180 monthly steps) of a 10 x 10 city and saves
-reports/graph1.png and reports/graph2_v0.png.
+It simulates 15 years (180 monthly steps) of a 10 x 10 city twice, with the
+same random seed:
+- with the original bidding rule (v0): reports/graph1.png and
+  reports/graph2_v0.png
+- with our proposed bidding rule (v1): reports/graph2_v1.png
 The seed makes the results the same every time the file is run.
 """
 import random
@@ -38,15 +41,15 @@ area_names = {
 }
 
 
-def run_simulation():
-    """Simulate STEPS months.
+def run_simulation(bid_rule):
+    """Simulate STEPS months with one bidding rule.
 
     Returns the city at the end and a list with one dict per sale.
     """
-    # Seed before initialize(): setup() draws the rates, and the same
-    # seed gives the same results every time
+    # Same seed before each run: both rules start from the same city
+    # (setup() draws the rates) and the results can be repeated
     random.seed(SEED)
-    city = City(size=10, area_rates=area_rates)
+    city = City(size=10, area_rates=area_rates, bid_rule=bid_rule)
     city.initialize()
 
     sales = []
@@ -106,7 +109,7 @@ def plot_wealth(city, path):
 def plot_sale_prices(city, sales, title, path):
     """Graph 2: price of every sale over time (log scale).
 
-    The axes are fixed, so other runs can be compared with the same scale.
+    Both versions (v0 and v1) use the same axes so they can be compared.
     """
     sales_df = pd.DataFrame(sales)
     sales_df["year"] = sales_df["step"] / 12
@@ -146,7 +149,8 @@ def plot_sale_prices(city, sales, title, path):
     plt.close()
 
 
-city, sales = run_simulation()
+# Original rule (v0): graph 1 and graph 2 v0
+city, sales = run_simulation("v0")
 print_summary(city, sales, "v0")
 plot_wealth(city, "reports/graph1.png")
 plot_sale_prices(city, sales,
@@ -154,4 +158,13 @@ plot_sale_prices(city, sales,
                  "so prices explode and sales dry up",
                  "reports/graph2_v0.png")
 
-print("Saved reports/graph1.png and reports/graph2_v0.png")
+# Proposed rule (v1): graph 2 v1 (same seed, same axes)
+city_v1, sales_v1 = run_simulation("v1")
+print_summary(city_v1, sales_v1, "v1")
+plot_sale_prices(city_v1, sales_v1,
+                 "Proposed rule (asking price + 10% of the spread): "
+                 "prices stay moderate and sales go on",
+                 "reports/graph2_v1.png")
+
+print("Saved reports/graph1.png, reports/graph2_v0.png and "
+      "reports/graph2_v1.png")
