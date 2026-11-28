@@ -13,14 +13,17 @@ from final_project.place import Place
 class City:
     """A size x size grid of listings split into four areas."""
 
-    def __init__(self, size, area_rates):
+    def __init__(self, size, area_rates, bid_rule="v0"):
         """Create an empty city.
 
         size: number of cells per side (10 -> 100 listings).
         area_rates: dict area -> (lowest, highest) nightly rate.
+        bid_rule: "v0" = original bidding rule, "v1" = our proposed rule
+            (see Host.make_bids).
         """
         self.size = size
         self.area_rates = area_rates
+        self.bid_rule = bid_rule
         # Current month; it goes up by 1 in every iteration
         self.step = 0
 
