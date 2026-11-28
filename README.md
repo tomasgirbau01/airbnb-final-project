@@ -5,8 +5,8 @@ Programming I (UPF, 2026/27) - Final Project.
 Group members:
 - David Calvera (davidcalvera01)
 - Tomàs Girbau (tomasgirbau01)
-- Erik Guillén ([GitHub username of Erik])
-- Paula Martínez ([GitHub username of Paula])
+- Erik Guillén (erikgg17)
+- Paula Martínez (paulamartinezsanchez)
 
 Datasets:
 - Dataset 1: [Barcelona, 14 December 2025](https://data.insideairbnb.com/spain/catalonia/barcelona/2025-12-14/data/listings.csv.gz)
